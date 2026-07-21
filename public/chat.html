@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06162b">
+  <title>TeenVerse Chat</title>
+  <link rel="stylesheet" href="css/chat.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script defer src="js/chat.js"></script>
+</head>
+<body>
+  <div id="mobileOverlay" class="mobile-overlay"></div>
+
+  <header id="ownerBar" class="owner-bar" hidden>
+    <strong>👑 OWNER PANEL</strong>
+    <input id="announcementInput" maxlength="250" placeholder="Type announcement...">
+    <button id="announcementBtn" type="button">📢 Send</button>
+    <select id="staffUser"><option value="">Select user</option></select>
+    <select id="staffRole">
+      <option value="">Select role</option>
+      <option value="CO_OWNER">👑 Co-Owner</option>
+      <option value="SUPER_ADMIN">⭐ Super Admin</option>
+      <option value="ADMIN">⭐ Admin</option>
+      <option value="MODERATOR">🛡 Moderator</option>
+      <option value="SUPER_VIP">💎 Super VIP</option>
+      <option value="VIP">💜 VIP</option>
+      <option value="USER">👤 User</option>
+    </select>
+    <button id="updateRoleBtn" type="button">Update Role</button>
+  </header>
+
+  <main class="app">
+    <aside id="roomsPanel" class="sidebar">
+      <div class="logo">🌊 <span>TeenVerse</span></div>
+      <p class="section-label">CHAT ROOMS</p>
+      <nav id="roomList"></nav>
+
+      <button id="myProfileButton" class="me-card" type="button">
+        <span id="myAvatar" class="avatar">U</span>
+        <span class="me-copy">
+          <strong id="myUsername">User</strong>
+          <small id="myRole">USER</small>
+        </span>
+        <span>›</span>
+      </button>
+
+      <button id="logoutBtn" class="logout" type="button">↪ Logout</button>
+    </aside>
+
+    <section class="chat">
+      <header class="chat-header">
+        <button id="menuBtn" type="button">☰</button>
+        <div>
+          <h1 id="roomTitle"># General</h1>
+          <small id="roomDescription">Talk about anything here</small>
+        </div>
+        <div class="chat-actions">
+          <button id="dmListBtn" type="button">✉️</button>
+          <button id="usersBtn" type="button">👥</button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="welcome">🌊 Welcome to TeenVerse. Be kind and protect your privacy.</div>
+      </section>
+
+      <div id="typingIndicator" class="typing"></div>
+
+      <form id="messageForm" class="composer">
+        <button id="emojiBtn" type="button">😊</button>
+        <input id="messageInput" maxlength="500" placeholder="Type a message..." autocomplete="off">
+        <button type="submit">➤</button>
+      </form>
+
+      <div id="emojiPicker" class="emoji-picker"></div>
+    </section>
+
+    <aside id="usersPanel" class="users">
+      <div class="users-head">
+        <div><h2>🟢 Online Users</h2><small><span id="onlineCount">0</span> active</small></div>
+        <button id="closeUsersBtn" type="button">✕</button>
+      </div>
+      <input id="userSearch" placeholder="Search user...">
+      <div id="onlineUsers"></div>
+    </aside>
+  </main>
+
+  <div id="profileModal" class="modal">
+    <article class="profile-card">
+      <button id="closeProfileBtn" class="close" type="button">✕</button>
+      <div id="profileAvatar" class="profile-avatar">U</div>
+      <h2 id="profileUsername">Username</h2>
+      <span id="profileRole" class="role-pill">USER</span>
+      <p id="profileMood">Available</p>
+      <div class="profile-grid">
+        <span>🌍 Country</span><strong id="profileCountry">Not set</strong>
+        <span>🎂 Age</span><strong id="profileAge">Not set</strong>
+        <span>⚧ Gender</span><strong id="profileGender">Not set</strong>
+        <span>❤️ Relationship</span><strong id="profileRelationship">Not set</strong>
+      </div>
+      <p id="profileBio" class="bio">No bio added yet.</p>
+      <button id="startDmBtn" class="primary" type="button">💬 Private Message</button>
+    </article>
+  </div>
+
+  <section id="dmListPanel" class="floating-panel">
+    <header><h3>Private Messages</h3><button id="closeDmListBtn" type="button">✕</button></header>
+    <div id="dmList"></div>
+  </section>
+
+  <section id="dmWindow" class="floating-panel dm-window">
+    <header>
+      <button id="dmBackBtn" type="button">←</button>
+      <span id="dmAvatar" class="avatar">U</span>
+      <div><h3 id="dmTitle">Private Chat</h3><small>Direct messages</small></div>
+      <button id="closeDmBtn" type="button">✕</button>
+    </header>
+    <div id="dmMessages" class="dm-messages"></div>
+    <form id="dmForm" class="dm-form">
+      <input id="dmInput" maxlength="500" placeholder="Type a private message...">
+      <button type="submit">➤</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>
